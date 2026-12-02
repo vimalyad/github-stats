@@ -1,16 +1,16 @@
 {
   "User": {
     "ContributionsCollection": {
-      "TotalCommitContributions": 1527,
+      "TotalCommitContributions": 1703,
       "TotalIssueContributions": 67,
       "TotalPullRequestContributions": 184,
       "TotalPullRequestReviewContributions": 11,
       "ContributionCalendar": {
-        "TotalContributions": 1854
+        "TotalContributions": 2032
       }
     },
     "Repositories": {
-      "TotalCount": 81,
+      "TotalCount": 82,
       "Nodes": [
         {
           "StargazerCount": 0,
@@ -2290,6 +2290,21 @@
                 "Node": {
                   "Name": "HCL",
                   "Color": "#844FBA"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "StargazerCount": 0,
+          "ForkCount": 0,
+          "Languages": {
+            "Edges": [
+              {
+                "Size": 57928,
+                "Node": {
+                  "Name": "JavaScript",
+                  "Color": "#f1e05a"
                 }
               }
             ]
