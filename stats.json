@@ -1,16 +1,16 @@
 {
   "User": {
     "ContributionsCollection": {
-      "TotalCommitContributions": 1677,
+      "TotalCommitContributions": 1724,
       "TotalIssueContributions": 67,
-      "TotalPullRequestContributions": 184,
+      "TotalPullRequestContributions": 195,
       "TotalPullRequestReviewContributions": 11,
       "ContributionCalendar": {
-        "TotalContributions": 2004
+        "TotalContributions": 2063
       }
     },
     "Repositories": {
-      "TotalCount": 82,
+      "TotalCount": 84,
       "Nodes": [
         {
           "StargazerCount": 0,
@@ -2301,10 +2301,96 @@
           "Languages": {
             "Edges": [
               {
+                "Size": 331411,
+                "Node": {
+                  "Name": "Python",
+                  "Color": "#3572A5"
+                }
+              },
+              {
+                "Size": 36621,
+                "Node": {
+                  "Name": "Shell",
+                  "Color": "#89e051"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "StargazerCount": 0,
+          "ForkCount": 0,
+          "Languages": {
+            "Edges": [
+              {
                 "Size": 57928,
                 "Node": {
                   "Name": "JavaScript",
                   "Color": "#f1e05a"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "StargazerCount": 0,
+          "ForkCount": 0,
+          "Languages": {
+            "Edges": [
+              {
+                "Size": 531501,
+                "Node": {
+                  "Name": "Java",
+                  "Color": "#b07219"
+                }
+              },
+              {
+                "Size": 1207534,
+                "Node": {
+                  "Name": "Python",
+                  "Color": "#3572A5"
+                }
+              },
+              {
+                "Size": 79726,
+                "Node": {
+                  "Name": "Shell",
+                  "Color": "#89e051"
+                }
+              },
+              {
+                "Size": 4845,
+                "Node": {
+                  "Name": "Dockerfile",
+                  "Color": "#384d54"
+                }
+              },
+              {
+                "Size": 982,
+                "Node": {
+                  "Name": "C",
+                  "Color": "#555555"
+                }
+              },
+              {
+                "Size": 354,
+                "Node": {
+                  "Name": "HTML",
+                  "Color": "#e34c26"
+                }
+              },
+              {
+                "Size": 610463,
+                "Node": {
+                  "Name": "TypeScript",
+                  "Color": "#3178c6"
+                }
+              },
+              {
+                "Size": 4448,
+                "Node": {
+                  "Name": "CSS",
+                  "Color": "#663399"
                 }
               }
             ]
