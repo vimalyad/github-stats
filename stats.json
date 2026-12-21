@@ -1,12 +1,12 @@
 {
   "User": {
     "ContributionsCollection": {
-      "TotalCommitContributions": 1797,
+      "TotalCommitContributions": 1783,
       "TotalIssueContributions": 67,
       "TotalPullRequestContributions": 202,
       "TotalPullRequestReviewContributions": 11,
       "ContributionCalendar": {
-        "TotalContributions": 2143
+        "TotalContributions": 2128
       }
     },
     "Repositories": {
