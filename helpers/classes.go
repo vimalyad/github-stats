@@ -1,42 +1,38 @@
 package helpers
 
-type LanguageEdge struct {
-	Size int
-	Node struct {
-		Name  string
-		Color string
+type Stats struct {
+	Username                                                string
+	From, Through                                           string
+	Repositories, Forks, Stars, ForksReceived               int
+	Commits, PullRequests, Reviews, Issues                  int
+	Contributions, ActiveDays, CurrentStreak, LongestStreak int
+	Languages                                               map[string]int
+	Daily                                                   map[string]int
+}
+
+type repo struct {
+	Visibility                string
+	IsFork                    bool
+	StargazerCount, ForkCount int
+	Languages                 struct {
+		Edges []struct {
+			Size int
+			Node struct{ Name string }
+		}
+		PageInfo struct{ HasNextPage bool }
 	}
 }
 
-type Repository struct {
-	StargazerCount int
-	ForkCount      int
-	Languages      struct {
-		Edges []LanguageEdge
-	} `graphql:"languages(first: 10)"`
-}
-
-type UserStats struct {
-	User struct {
-		ContributionsCollection struct {
-			TotalCommitContributions            int
-			TotalIssueContributions             int
-			TotalPullRequestContributions       int
-			TotalPullRequestReviewContributions int
-			ContributionCalendar                struct {
-				TotalContributions int
-			}
+type group struct {
+	Repository    struct{ Visibility string }
+	Contributions struct {
+		Nodes []struct {
+			OccurredAt  string
+			CommitCount int
 		}
-		Repositories struct {
-			TotalCount int
-			Nodes      []Repository
-		} `graphql:"repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC)"`
-	} `graphql:"user(login: $username)"`
+		PageInfo struct{ HasNextPage bool }
+	}
 }
-
-type LanguageStat struct {
-	Name       string
-	Size       int
-	Percentage float64
-	Color      string
+type activity struct {
+	Commits, PullRequests, Reviews, Issues []group
 }

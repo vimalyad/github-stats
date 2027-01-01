@@ -1,1631 +1,185 @@
 {
-  "User": {
-    "ContributionsCollection": {
-      "TotalCommitContributions": 2205,
-      "TotalIssueContributions": 67,
-      "TotalPullRequestContributions": 213,
-      "TotalPullRequestReviewContributions": 11,
-      "ContributionCalendar": {
-        "TotalContributions": 2564
-      }
-    },
-    "Repositories": {
-      "TotalCount": 47,
-      "Nodes": [
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 310941,
-                "Node": {
-                  "Name": "Java",
-                  "Color": "#b07219"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 96692,
-                "Node": {
-                  "Name": "Java",
-                  "Color": "#b07219"
-                }
-              },
-              {
-                "Size": 868,
-                "Node": {
-                  "Name": "C",
-                  "Color": "#555555"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": []
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 20873,
-                "Node": {
-                  "Name": "Java",
-                  "Color": "#b07219"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": []
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 4,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 2353341,
-                "Node": {
-                  "Name": "Jupyter Notebook",
-                  "Color": "#DA5B0B"
-                }
-              },
-              {
-                "Size": 881,
-                "Node": {
-                  "Name": "Python",
-                  "Color": "#3572A5"
-                }
-              },
-              {
-                "Size": 1802,
-                "Node": {
-                  "Name": "Java",
-                  "Color": "#b07219"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 104687,
-                "Node": {
-                  "Name": "Java",
-                  "Color": "#b07219"
-                }
-              },
-              {
-                "Size": 14156,
-                "Node": {
-                  "Name": "Python",
-                  "Color": "#3572A5"
-                }
-              },
-              {
-                "Size": 10075,
-                "Node": {
-                  "Name": "HTML",
-                  "Color": "#e34c26"
-                }
-              },
-              {
-                "Size": 156,
-                "Node": {
-                  "Name": "Makefile",
-                  "Color": "#427819"
-                }
-              },
-              {
-                "Size": 34211,
-                "Node": {
-                  "Name": "Go",
-                  "Color": "#00ADD8"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 23053,
-                "Node": {
-                  "Name": "Java",
-                  "Color": "#b07219"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 165,
-                "Node": {
-                  "Name": "Nix",
-                  "Color": "#7e7eff"
-                }
-              },
-              {
-                "Size": 50196,
-                "Node": {
-                  "Name": "Java",
-                  "Color": "#b07219"
-                }
-              },
-              {
-                "Size": 53881,
-                "Node": {
-                  "Name": "HTML",
-                  "Color": "#e34c26"
-                }
-              },
-              {
-                "Size": 20153,
-                "Node": {
-                  "Name": "PowerShell",
-                  "Color": "#012456"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 1,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 51869,
-                "Node": {
-                  "Name": "JavaScript",
-                  "Color": "#f1e05a"
-                }
-              },
-              {
-                "Size": 405,
-                "Node": {
-                  "Name": "HTML",
-                  "Color": "#e34c26"
-                }
-              },
-              {
-                "Size": 244095,
-                "Node": {
-                  "Name": "TypeScript",
-                  "Color": "#3178c6"
-                }
-              },
-              {
-                "Size": 58,
-                "Node": {
-                  "Name": "CSS",
-                  "Color": "#663399"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 300,
-                "Node": {
-                  "Name": "Shell",
-                  "Color": "#89e051"
-                }
-              },
-              {
-                "Size": 561723,
-                "Node": {
-                  "Name": "Java",
-                  "Color": "#b07219"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 5310,
-                "Node": {
-                  "Name": "Java",
-                  "Color": "#b07219"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 2566,
-                "Node": {
-                  "Name": "HTML",
-                  "Color": "#e34c26"
-                }
-              },
-              {
-                "Size": 18027,
-                "Node": {
-                  "Name": "CSS",
-                  "Color": "#663399"
-                }
-              },
-              {
-                "Size": 120542,
-                "Node": {
-                  "Name": "TypeScript",
-                  "Color": "#3178c6"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 6843,
-                "Node": {
-                  "Name": "Go",
-                  "Color": "#00ADD8"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 226080,
-                "Node": {
-                  "Name": "Java",
-                  "Color": "#b07219"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 151297,
-                "Node": {
-                  "Name": "Java",
-                  "Color": "#b07219"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 34960,
-                "Node": {
-                  "Name": "Java",
-                  "Color": "#b07219"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 12811,
-                "Node": {
-                  "Name": "Java",
-                  "Color": "#b07219"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 1,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 57962,
-                "Node": {
-                  "Name": "Python",
-                  "Color": "#3572A5"
-                }
-              },
-              {
-                "Size": 2605,
-                "Node": {
-                  "Name": "Dockerfile",
-                  "Color": "#384d54"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 98280,
-                "Node": {
-                  "Name": "TypeScript",
-                  "Color": "#3178c6"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 103927,
-                "Node": {
-                  "Name": "TypeScript",
-                  "Color": "#3178c6"
-                }
-              },
-              {
-                "Size": 598,
-                "Node": {
-                  "Name": "JavaScript",
-                  "Color": "#f1e05a"
-                }
-              },
-              {
-                "Size": 356,
-                "Node": {
-                  "Name": "HTML",
-                  "Color": "#e34c26"
-                }
-              },
-              {
-                "Size": 23,
-                "Node": {
-                  "Name": "CSS",
-                  "Color": "#663399"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 21889,
-                "Node": {
-                  "Name": "CMake",
-                  "Color": "#DA3434"
-                }
-              },
-              {
-                "Size": 39814,
-                "Node": {
-                  "Name": "C++",
-                  "Color": "#f34b7d"
-                }
-              },
-              {
-                "Size": 27748,
-                "Node": {
-                  "Name": "C",
-                  "Color": "#555555"
-                }
-              },
-              {
-                "Size": 17974,
-                "Node": {
-                  "Name": "Makefile",
-                  "Color": "#427819"
-                }
-              },
-              {
-                "Size": 112,
-                "Node": {
-                  "Name": "TypeScript",
-                  "Color": "#3178c6"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 2,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 189341,
-                "Node": {
-                  "Name": "Rust",
-                  "Color": "#dea584"
-                }
-              },
-              {
-                "Size": 83110,
-                "Node": {
-                  "Name": "Python",
-                  "Color": "#3572A5"
-                }
-              },
-              {
-                "Size": 860,
-                "Node": {
-                  "Name": "Dockerfile",
-                  "Color": "#384d54"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 96784,
-                "Node": {
-                  "Name": "Rust",
-                  "Color": "#dea584"
-                }
-              },
-              {
-                "Size": 5333,
-                "Node": {
-                  "Name": "Shell",
-                  "Color": "#89e051"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 1034,
-                "Node": {
-                  "Name": "JavaScript",
-                  "Color": "#f1e05a"
-                }
-              },
-              {
-                "Size": 67302,
-                "Node": {
-                  "Name": "Rust",
-                  "Color": "#dea584"
-                }
-              },
-              {
-                "Size": 86391,
-                "Node": {
-                  "Name": "TypeScript",
-                  "Color": "#3178c6"
-                }
-              },
-              {
-                "Size": 837,
-                "Node": {
-                  "Name": "CSS",
-                  "Color": "#663399"
-                }
-              },
-              {
-                "Size": 1294,
-                "Node": {
-                  "Name": "Java",
-                  "Color": "#b07219"
-                }
-              },
-              {
-                "Size": 659,
-                "Node": {
-                  "Name": "HTML",
-                  "Color": "#e34c26"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 1,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 108624,
-                "Node": {
-                  "Name": "JavaScript",
-                  "Color": "#f1e05a"
-                }
-              },
-              {
-                "Size": 3460,
-                "Node": {
-                  "Name": "CSS",
-                  "Color": "#663399"
-                }
-              },
-              {
-                "Size": 159325,
-                "Node": {
-                  "Name": "HTML",
-                  "Color": "#e34c26"
-                }
-              },
-              {
-                "Size": 2781,
-                "Node": {
-                  "Name": "Java",
-                  "Color": "#b07219"
-                }
-              },
-              {
-                "Size": 13032,
-                "Node": {
-                  "Name": "Python",
-                  "Color": "#3572A5"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 2,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 600671,
-                "Node": {
-                  "Name": "Java",
-                  "Color": "#b07219"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 5835,
-                "Node": {
-                  "Name": "Python",
-                  "Color": "#3572A5"
-                }
-              },
-              {
-                "Size": 7572,
-                "Node": {
-                  "Name": "Shell",
-                  "Color": "#89e051"
-                }
-              },
-              {
-                "Size": 2487,
-                "Node": {
-                  "Name": "Dockerfile",
-                  "Color": "#384d54"
-                }
-              },
-              {
-                "Size": 44490,
-                "Node": {
-                  "Name": "Java",
-                  "Color": "#b07219"
-                }
-              },
-              {
-                "Size": 293,
-                "Node": {
-                  "Name": "HTML",
-                  "Color": "#e34c26"
-                }
-              },
-              {
-                "Size": 4305,
-                "Node": {
-                  "Name": "JavaScript",
-                  "Color": "#f1e05a"
-                }
-              },
-              {
-                "Size": 24476,
-                "Node": {
-                  "Name": "TypeScript",
-                  "Color": "#3178c6"
-                }
-              },
-              {
-                "Size": 489,
-                "Node": {
-                  "Name": "CSS",
-                  "Color": "#663399"
-                }
-              },
-              {
-                "Size": 6176,
-                "Node": {
-                  "Name": "HCL",
-                  "Color": "#844FBA"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 275022,
-                "Node": {
-                  "Name": "TypeScript",
-                  "Color": "#3178c6"
-                }
-              },
-              {
-                "Size": 4567,
-                "Node": {
-                  "Name": "JavaScript",
-                  "Color": "#f1e05a"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 769,
-                "Node": {
-                  "Name": "Python",
-                  "Color": "#3572A5"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 9206513,
-                "Node": {
-                  "Name": "Python",
-                  "Color": "#3572A5"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 41794,
-                "Node": {
-                  "Name": "Shell",
-                  "Color": "#89e051"
-                }
-              },
-              {
-                "Size": 7808369,
-                "Node": {
-                  "Name": "Go",
-                  "Color": "#00ADD8"
-                }
-              },
-              {
-                "Size": 2768,
-                "Node": {
-                  "Name": "PowerShell",
-                  "Color": "#012456"
-                }
-              },
-              {
-                "Size": 3940,
-                "Node": {
-                  "Name": "Makefile",
-                  "Color": "#427819"
-                }
-              },
-              {
-                "Size": 26,
-                "Node": {
-                  "Name": "Batchfile",
-                  "Color": "#C1F12E"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 3689483,
-                "Node": {
-                  "Name": "Python",
-                  "Color": "#3572A5"
-                }
-              },
-              {
-                "Size": 465,
-                "Node": {
-                  "Name": "Makefile",
-                  "Color": "#427819"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 6979,
-                "Node": {
-                  "Name": "Shell",
-                  "Color": "#89e051"
-                }
-              },
-              {
-                "Size": 292549,
-                "Node": {
-                  "Name": "C++",
-                  "Color": "#f34b7d"
-                }
-              },
-              {
-                "Size": 3957778,
-                "Node": {
-                  "Name": "Python",
-                  "Color": "#3572A5"
-                }
-              },
-              {
-                "Size": 77321,
-                "Node": {
-                  "Name": "C",
-                  "Color": "#555555"
-                }
-              },
-              {
-                "Size": 53515,
-                "Node": {
-                  "Name": "Objective-C++",
-                  "Color": "#6866fb"
-                }
-              },
-              {
-                "Size": 116782,
-                "Node": {
-                  "Name": "Cuda",
-                  "Color": "#3A4E3A"
-                }
-              },
-              {
-                "Size": 7465,
-                "Node": {
-                  "Name": "CMake",
-                  "Color": "#DA3434"
-                }
-              },
-              {
-                "Size": 1492,
-                "Node": {
-                  "Name": "Batchfile",
-                  "Color": "#C1F12E"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 41812,
-                "Node": {
-                  "Name": "Shell",
-                  "Color": "#89e051"
-                }
-              },
-              {
-                "Size": 3293109,
-                "Node": {
-                  "Name": "Go",
-                  "Color": "#00ADD8"
-                }
-              },
-              {
-                "Size": 8616,
-                "Node": {
-                  "Name": "Makefile",
-                  "Color": "#427819"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 77600,
-                "Node": {
-                  "Name": "Shell",
-                  "Color": "#89e051"
-                }
-              },
-              {
-                "Size": 13481,
-                "Node": {
-                  "Name": "JavaScript",
-                  "Color": "#f1e05a"
-                }
-              },
-              {
-                "Size": 440420,
-                "Node": {
-                  "Name": "Lua",
-                  "Color": "#000080"
-                }
-              },
-              {
-                "Size": 10724842,
-                "Node": {
-                  "Name": "Go",
-                  "Color": "#00ADD8"
-                }
-              },
-              {
-                "Size": 1965077,
-                "Node": {
-                  "Name": "TypeScript",
-                  "Color": "#3178c6"
-                }
-              },
-              {
-                "Size": 2209,
-                "Node": {
-                  "Name": "CSS",
-                  "Color": "#663399"
-                }
-              },
-              {
-                "Size": 28587,
-                "Node": {
-                  "Name": "Makefile",
-                  "Color": "#427819"
-                }
-              },
-              {
-                "Size": 895,
-                "Node": {
-                  "Name": "HTML",
-                  "Color": "#e34c26"
-                }
-              },
-              {
-                "Size": 16747,
-                "Node": {
-                  "Name": "Dockerfile",
-                  "Color": "#384d54"
-                }
-              },
-              {
-                "Size": 143763,
-                "Node": {
-                  "Name": "SCSS",
-                  "Color": "#c6538c"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 11688,
-                "Node": {
-                  "Name": "Shell",
-                  "Color": "#89e051"
-                }
-              },
-              {
-                "Size": 47632,
-                "Node": {
-                  "Name": "PLpgSQL",
-                  "Color": "#336790"
-                }
-              },
-              {
-                "Size": 3440,
-                "Node": {
-                  "Name": "Dockerfile",
-                  "Color": "#384d54"
-                }
-              },
-              {
-                "Size": 1080303,
-                "Node": {
-                  "Name": "Go",
-                  "Color": "#00ADD8"
-                }
-              },
-              {
-                "Size": 45303,
-                "Node": {
-                  "Name": "Java",
-                  "Color": "#b07219"
-                }
-              },
-              {
-                "Size": 418,
-                "Node": {
-                  "Name": "HTML",
-                  "Color": "#e34c26"
-                }
-              },
-              {
-                "Size": 83093,
-                "Node": {
-                  "Name": "TypeScript",
-                  "Color": "#3178c6"
-                }
-              },
-              {
-                "Size": 30145,
-                "Node": {
-                  "Name": "CSS",
-                  "Color": "#663399"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 95612,
-                "Node": {
-                  "Name": "Shell",
-                  "Color": "#89e051"
-                }
-              },
-              {
-                "Size": 2442,
-                "Node": {
-                  "Name": "JavaScript",
-                  "Color": "#f1e05a"
-                }
-              },
-              {
-                "Size": 8083,
-                "Node": {
-                  "Name": "Python",
-                  "Color": "#3572A5"
-                }
-              },
-              {
-                "Size": 742690,
-                "Node": {
-                  "Name": "Go",
-                  "Color": "#00ADD8"
-                }
-              },
-              {
-                "Size": 7102,
-                "Node": {
-                  "Name": "CSS",
-                  "Color": "#663399"
-                }
-              },
-              {
-                "Size": 7905,
-                "Node": {
-                  "Name": "Makefile",
-                  "Color": "#427819"
-                }
-              },
-              {
-                "Size": 7465,
-                "Node": {
-                  "Name": "HTML",
-                  "Color": "#e34c26"
-                }
-              },
-              {
-                "Size": 16844,
-                "Node": {
-                  "Name": "Dockerfile",
-                  "Color": "#384d54"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 6645,
-                "Node": {
-                  "Name": "Shell",
-                  "Color": "#89e051"
-                }
-              },
-              {
-                "Size": 1715,
-                "Node": {
-                  "Name": "JavaScript",
-                  "Color": "#f1e05a"
-                }
-              },
-              {
-                "Size": 1547,
-                "Node": {
-                  "Name": "Python",
-                  "Color": "#3572A5"
-                }
-              },
-              {
-                "Size": 1840,
-                "Node": {
-                  "Name": "Java",
-                  "Color": "#b07219"
-                }
-              },
-              {
-                "Size": 1382,
-                "Node": {
-                  "Name": "HTML",
-                  "Color": "#e34c26"
-                }
-              },
-              {
-                "Size": 2460,
-                "Node": {
-                  "Name": "Dockerfile",
-                  "Color": "#384d54"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 395658,
-                "Node": {
-                  "Name": "Shell",
-                  "Color": "#89e051"
-                }
-              },
-              {
-                "Size": 38552773,
-                "Node": {
-                  "Name": "JavaScript",
-                  "Color": "#f1e05a"
-                }
-              },
-              {
-                "Size": 58452117,
-                "Node": {
-                  "Name": "Python",
-                  "Color": "#3572A5"
-                }
-              },
-              {
-                "Size": 682,
-                "Node": {
-                  "Name": "Lua",
-                  "Color": "#000080"
-                }
-              },
-              {
-                "Size": 4283388,
-                "Node": {
-                  "Name": "Go",
-                  "Color": "#00ADD8"
-                }
-              },
-              {
-                "Size": 62332,
-                "Node": {
-                  "Name": "PowerShell",
-                  "Color": "#012456"
-                }
-              },
-              {
-                "Size": 7513300,
-                "Node": {
-                  "Name": "TypeScript",
-                  "Color": "#3178c6"
-                }
-              },
-              {
-                "Size": 45581,
-                "Node": {
-                  "Name": "CSS",
-                  "Color": "#663399"
-                }
-              },
-              {
-                "Size": 11025,
-                "Node": {
-                  "Name": "Makefile",
-                  "Color": "#427819"
-                }
-              },
-              {
-                "Size": 167262,
-                "Node": {
-                  "Name": "HTML",
-                  "Color": "#e34c26"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 331411,
-                "Node": {
-                  "Name": "Python",
-                  "Color": "#3572A5"
-                }
-              },
-              {
-                "Size": 36621,
-                "Node": {
-                  "Name": "Shell",
-                  "Color": "#89e051"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 57928,
-                "Node": {
-                  "Name": "JavaScript",
-                  "Color": "#f1e05a"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 687304,
-                "Node": {
-                  "Name": "Java",
-                  "Color": "#b07219"
-                }
-              },
-              {
-                "Size": 1670943,
-                "Node": {
-                  "Name": "Python",
-                  "Color": "#3572A5"
-                }
-              },
-              {
-                "Size": 80680,
-                "Node": {
-                  "Name": "Shell",
-                  "Color": "#89e051"
-                }
-              },
-              {
-                "Size": 4845,
-                "Node": {
-                  "Name": "Dockerfile",
-                  "Color": "#384d54"
-                }
-              },
-              {
-                "Size": 982,
-                "Node": {
-                  "Name": "C",
-                  "Color": "#555555"
-                }
-              },
-              {
-                "Size": 354,
-                "Node": {
-                  "Name": "HTML",
-                  "Color": "#e34c26"
-                }
-              },
-              {
-                "Size": 632972,
-                "Node": {
-                  "Name": "TypeScript",
-                  "Color": "#3178c6"
-                }
-              },
-              {
-                "Size": 4448,
-                "Node": {
-                  "Name": "CSS",
-                  "Color": "#663399"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 1265,
-                "Node": {
-                  "Name": "Dockerfile",
-                  "Color": "#384d54"
-                }
-              },
-              {
-                "Size": 174273,
-                "Node": {
-                  "Name": "JavaScript",
-                  "Color": "#f1e05a"
-                }
-              },
-              {
-                "Size": 2742,
-                "Node": {
-                  "Name": "HTML",
-                  "Color": "#e34c26"
-                }
-              },
-              {
-                "Size": 43523,
-                "Node": {
-                  "Name": "CSS",
-                  "Color": "#663399"
-                }
-              },
-              {
-                "Size": 541129,
-                "Node": {
-                  "Name": "TypeScript",
-                  "Color": "#3178c6"
-                }
-              },
-              {
-                "Size": 13163,
-                "Node": {
-                  "Name": "Go",
-                  "Color": "#00ADD8"
-                }
-              },
-              {
-                "Size": 11173,
-                "Node": {
-                  "Name": "Shell",
-                  "Color": "#89e051"
-                }
-              },
-              {
-                "Size": 7476,
-                "Node": {
-                  "Name": "PLpgSQL",
-                  "Color": "#336790"
-                }
-              },
-              {
-                "Size": 466162,
-                "Node": {
-                  "Name": "Python",
-                  "Color": "#3572A5"
-                }
-              },
-              {
-                "Size": 5457,
-                "Node": {
-                  "Name": "PowerShell",
-                  "Color": "#012456"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 1261,
-                "Node": {
-                  "Name": "Dockerfile",
-                  "Color": "#384d54"
-                }
-              },
-              {
-                "Size": 61072,
-                "Node": {
-                  "Name": "Python",
-                  "Color": "#3572A5"
-                }
-              },
-              {
-                "Size": 293,
-                "Node": {
-                  "Name": "Mako",
-                  "Color": "#7e858d"
-                }
-              },
-              {
-                "Size": 1807,
-                "Node": {
-                  "Name": "Go Template",
-                  "Color": "#00ADD8"
-                }
-              },
-              {
-                "Size": 9494,
-                "Node": {
-                  "Name": "HCL",
-                  "Color": "#844FBA"
-                }
-              },
-              {
-                "Size": 437,
-                "Node": {
-                  "Name": "HTML",
-                  "Color": "#e34c26"
-                }
-              },
-              {
-                "Size": 51152,
-                "Node": {
-                  "Name": "TypeScript",
-                  "Color": "#3178c6"
-                }
-              },
-              {
-                "Size": 14901,
-                "Node": {
-                  "Name": "JavaScript",
-                  "Color": "#f1e05a"
-                }
-              },
-              {
-                "Size": 6962,
-                "Node": {
-                  "Name": "Shell",
-                  "Color": "#89e051"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 5685,
-                "Node": {
-                  "Name": "Shell",
-                  "Color": "#89e051"
-                }
-              },
-              {
-                "Size": 2271,
-                "Node": {
-                  "Name": "Dockerfile",
-                  "Color": "#384d54"
-                }
-              },
-              {
-                "Size": 694,
-                "Node": {
-                  "Name": "HTML",
-                  "Color": "#e34c26"
-                }
-              },
-              {
-                "Size": 1217,
-                "Node": {
-                  "Name": "JavaScript",
-                  "Color": "#f1e05a"
-                }
-              },
-              {
-                "Size": 1840,
-                "Node": {
-                  "Name": "Java",
-                  "Color": "#b07219"
-                }
-              },
-              {
-                "Size": 6399,
-                "Node": {
-                  "Name": "Python",
-                  "Color": "#3572A5"
-                }
-              },
-              {
-                "Size": 15455,
-                "Node": {
-                  "Name": "Go",
-                  "Color": "#00ADD8"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "StargazerCount": 0,
-          "ForkCount": 0,
-          "Languages": {
-            "Edges": [
-              {
-                "Size": 1788,
-                "Node": {
-                  "Name": "Dockerfile",
-                  "Color": "#384d54"
-                }
-              },
-              {
-                "Size": 5016,
-                "Node": {
-                  "Name": "Shell",
-                  "Color": "#89e051"
-                }
-              },
-              {
-                "Size": 124761,
-                "Node": {
-                  "Name": "Python",
-                  "Color": "#3572A5"
-                }
-              },
-              {
-                "Size": 211106,
-                "Node": {
-                  "Name": "TypeScript",
-                  "Color": "#3178c6"
-                }
-              },
-              {
-                "Size": 455,
-                "Node": {
-                  "Name": "HTML",
-                  "Color": "#e34c26"
-                }
-              },
-              {
-                "Size": 33525,
-                "Node": {
-                  "Name": "CSS",
-                  "Color": "#663399"
-                }
-              }
-            ]
-          }
-        }
-      ]
-    }
+  "Username": "vimalyad",
+  "From": "2026-01-02",
+  "Through": "2027-01-01",
+  "Repositories": 35,
+  "Forks": 9,
+  "Stars": 0,
+  "ForksReceived": 7,
+  "Commits": 1424,
+  "PullRequests": 134,
+  "Reviews": 0,
+  "Issues": 0,
+  "Contributions": 1558,
+  "ActiveDays": 147,
+  "CurrentStreak": 5,
+  "LongestStreak": 25,
+  "Languages": {
+    "C": 1850,
+    "CSS": 103553,
+    "Dockerfile": 17382,
+    "Go": 69672,
+    "Go Template": 1807,
+    "HCL": 15670,
+    "HTML": 214838,
+    "Java": 3586303,
+    "JavaScript": 418282,
+    "Makefile": 156,
+    "Mako": 293,
+    "PLpgSQL": 7476,
+    "PowerShell": 9990,
+    "Python": 2836456,
+    "Rust": 286125,
+    "Shell": 159042,
+    "TypeScript": 2302701
+  },
+  "Daily": {
+    "2026-01-02": 2,
+    "2026-01-03": 1,
+    "2026-01-04": 1,
+    "2026-01-05": 1,
+    "2026-01-06": 2,
+    "2026-01-07": 1,
+    "2026-01-08": 2,
+    "2026-01-09": 1,
+    "2026-01-10": 1,
+    "2026-01-11": 1,
+    "2026-01-12": 1,
+    "2026-01-13": 1,
+    "2026-01-14": 1,
+    "2026-01-15": 2,
+    "2026-01-17": 1,
+    "2026-01-18": 1,
+    "2026-01-19": 1,
+    "2026-01-20": 1,
+    "2026-01-21": 1,
+    "2026-01-22": 1,
+    "2026-01-24": 1,
+    "2026-01-26": 1,
+    "2026-01-27": 1,
+    "2026-01-28": 1,
+    "2026-01-29": 1,
+    "2026-01-30": 1,
+    "2026-02-02": 1,
+    "2026-02-03": 1,
+    "2026-02-04": 1,
+    "2026-02-05": 2,
+    "2026-02-06": 1,
+    "2026-02-07": 3,
+    "2026-02-08": 2,
+    "2026-02-09": 4,
+    "2026-02-10": 2,
+    "2026-02-11": 1,
+    "2026-02-12": 1,
+    "2026-02-13": 1,
+    "2026-02-14": 1,
+    "2026-02-15": 1,
+    "2026-02-16": 1,
+    "2026-02-17": 1,
+    "2026-02-18": 1,
+    "2026-02-19": 1,
+    "2026-02-20": 1,
+    "2026-02-21": 2,
+    "2026-02-22": 2,
+    "2026-02-23": 5,
+    "2026-02-24": 1,
+    "2026-02-25": 1,
+    "2026-02-26": 6,
+    "2026-02-28": 1,
+    "2026-03-02": 2,
+    "2026-03-05": 1,
+    "2026-03-06": 1,
+    "2026-03-08": 2,
+    "2026-03-09": 2,
+    "2026-03-11": 1,
+    "2026-03-23": 9,
+    "2026-03-24": 17,
+    "2026-03-26": 1,
+    "2026-03-27": 1,
+    "2026-03-28": 1,
+    "2026-03-29": 2,
+    "2026-03-30": 8,
+    "2026-03-31": 15,
+    "2026-04-01": 3,
+    "2026-04-02": 10,
+    "2026-04-03": 1,
+    "2026-04-04": 1,
+    "2026-04-05": 1,
+    "2026-04-06": 23,
+    "2026-04-07": 4,
+    "2026-04-08": 1,
+    "2026-04-10": 1,
+    "2026-04-11": 3,
+    "2026-04-12": 1,
+    "2026-04-28": 1,
+    "2026-05-04": 13,
+    "2026-05-05": 12,
+    "2026-05-06": 41,
+    "2026-05-07": 48,
+    "2026-05-10": 2,
+    "2026-05-15": 49,
+    "2026-05-16": 91,
+    "2026-05-18": 83,
+    "2026-05-19": 19,
+    "2026-05-20": 24,
+    "2026-05-22": 1,
+    "2026-05-23": 1,
+    "2026-05-30": 2,
+    "2026-06-03": 11,
+    "2026-06-11": 85,
+    "2026-06-13": 20,
+    "2026-06-14": 25,
+    "2026-06-17": 54,
+    "2026-06-18": 19,
+    "2026-06-21": 131,
+    "2026-06-22": 91,
+    "2026-06-23": 23,
+    "2026-09-07": 2,
+    "2026-09-11": 1,
+    "2026-09-14": 1,
+    "2026-09-19": 1,
+    "2026-09-30": 1,
+    "2026-10-05": 1,
+    "2026-10-06": 11,
+    "2026-10-07": 2,
+    "2026-10-13": 1,
+    "2026-10-15": 1,
+    "2026-10-30": 3,
+    "2026-11-03": 4,
+    "2026-11-04": 20,
+    "2026-11-05": 12,
+    "2026-11-07": 2,
+    "2026-11-08": 6,
+    "2026-11-10": 13,
+    "2026-11-13": 2,
+    "2026-11-14": 1,
+    "2026-11-15": 1,
+    "2026-11-18": 2,
+    "2026-11-19": 2,
+    "2026-11-20": 2,
+    "2026-11-23": 13,
+    "2026-11-24": 4,
+    "2026-11-25": 22,
+    "2026-11-26": 97,
+    "2026-12-02": 32,
+    "2026-12-07": 4,
+    "2026-12-08": 5,
+    "2026-12-09": 4,
+    "2026-12-10": 122,
+    "2026-12-11": 10,
+    "2026-12-14": 3,
+    "2026-12-15": 23,
+    "2026-12-16": 4,
+    "2026-12-17": 11,
+    "2026-12-18": 3,
+    "2026-12-21": 1,
+    "2026-12-24": 1,
+    "2026-12-25": 24,
+    "2026-12-26": 3,
+    "2026-12-28": 13,
+    "2026-12-29": 12,
+    "2026-12-30": 3,
+    "2026-12-31": 4,
+    "2027-01-01": 15
   }
 }

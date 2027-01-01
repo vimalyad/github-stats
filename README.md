@@ -1,86 +1,24 @@
-# 📊 GitHub Stats Generator
+# Public GitHub activity
 
-Automatically generate and display your GitHub statistics as a beautiful SVG badge.
+A Go tool that turns public GitHub activity into a profile card and a daily JSON dataset. Both files are regenerated twice a day by [GitHub Actions](.github/workflows/stats.yml).
 
-![GitHub Stats](img.png)
+![Public activity](stats.svg)
 
-## ✨ Features
+## Counting rules
 
-- 📈 Total contributions, commits, and pull requests
-- 📦 Repository count with stars and forks
-- 💻 Top 6 programming languages with percentages
-- 🎨 Beautiful dark-themed SVG design
-- 🔄 Auto-updates daily via GitHub Actions
+- The window includes today and the preceding 364 UTC dates. Each cell represents a day, from Sunday at the top to Saturday at the bottom. Brighter cells start at 1, 4, 10 and 20 contributions.
+- Count GitHub-attributed commits, opened issues, opened pull requests and submitted pull request reviews grouped by repository. Only repositories with explicit `PUBLIC` visibility qualify. This includes public upstream projects. Anonymous private activity, repository creation and GitHub's combined calendar totals are excluded.
+- A day with at least one qualifying contribution extends the streak. Today's streak can continue from yesterday until today ends in UTC. Both streaks are measured within the displayed window.
+- Public repositories include owned forks. Language percentages are based on GitHub's byte counts across original public repositories only. Only the five largest languages are shown. Stars and forks received by original projects are recorded in [stats.json](stats.json).
+- The collector pages through repositories and splits busy time windows. It stops on incomplete results so the workflow preserves the last successful snapshot. No repository names, event text or tokens are written into the snapshot.
 
-## 🚀 Setup
+## Run locally
 
-### 1. Fork this repository
+Use the Go version in [go.mod](go.mod). Set `ACCESS_TOKEN` in your shell using a credential manager. Read access to public GitHub data is sufficient.
 
-Click the "Fork" button at the top right of this page.
-
-### 2. Create a Personal Access Token
-
-1. Go to [GitHub Settings → Developer settings → Personal access tokens → Tokens (classic)](https://github.com/settings/tokens)
-2. Click "Generate new token (classic)"
-3. Give it a name like "GitHub Stats"
-4. Select the following scopes:
-    - `repo` (all)
-    - `read:user`
-5. Click "Generate token" and copy it
-
-### 3. Add the token to your repository
-
-1. Go to your forked repository
-2. Click on **Settings** → **Secrets and variables** → **Actions**
-3. Click "New repository secret"
-4. Name: `ACCESS_TOKEN`
-5. Value: Paste your token
-6. Click "Add secret"
-
-### 4. Enable GitHub Actions
-
-1. Go to the **Actions** tab in your repository
-2. Click "I understand my workflows, go ahead and enable them"
-
-### 5. Run the workflow manually (first time)
-
-1. Go to **Actions** → **Generate GitHub Stats**
-2. Click "Run workflow" → "Run workflow"
-3. Wait for it to complete (about 30 seconds)
-
-## 📊 Usage
-
-Once set up, your stats will automatically update daily at midnight UTC. You can also trigger updates manually from the Actions tab.
-
-### Display in your profile README
-
-Add this to your GitHub profile README:
-
-```markdown
-![GitHub Stats](https://raw.githubusercontent.com/YOUR_USERNAME/REPO_NAME/main/stats.svg)
+```sh
+go test ./...
+GITHUB_USERNAME=vimalyad go run .
 ```
 
-Replace `YOUR_USERNAME` and `REPO_NAME` with your details.
-
-## 🔧 Manual Update
-
-To update stats manually:
-
-1. Go to **Actions** tab
-2. Select "Generate GitHub Stats"
-3. Click "Run workflow"
-
-## 📁 Output Files
-
-- `stats.svg` - Visual statistics badge
-- `stats.json` - Raw JSON data
-
-## 🛠️ Built With
-
-- Go 1.21
-- GitHub GraphQL API
-- GitHub Actions
-
----
-
-⭐ If you found this useful, consider giving it a star!
+The scheduled job uses GitHub's built-in workflow token. Write permission is needed to commit the two output files. A separate personal token is unnecessary.

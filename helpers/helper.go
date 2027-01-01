@@ -1,174 +1,199 @@
 package helpers
 
 import (
-	"context"
+	"bytes"
+	"encoding/json"
 	"fmt"
-	"sort"
-	"strings"
-
-	"github.com/shurcooL/githubv4"
+	"net/http"
+	"time"
 )
 
-func FetchStats(client *githubv4.Client, username string) (*UserStats, error) {
-	var query UserStats
-	variables := map[string]interface{}{
-		"username": githubv4.String(username),
-	}
+const repoQuery = `query($login:String!,$cursor:String){
+ user(login:$login){repositories(first:50,after:$cursor,ownerAffiliations:OWNER,privacy:PUBLIC){
+ nodes{visibility isFork stargazerCount forkCount languages(first:100){edges{size node{name}} pageInfo{hasNextPage}}}
+ pageInfo{hasNextPage endCursor}}}}`
 
-	err := client.Query(context.Background(), &query, variables)
+const daysQuery = `query($login:String!,$from:DateTime!,$to:DateTime!){
+ user(login:$login){activity:contributionsCollection(from:$from,to:$to){
+ commits:commitContributionsByRepository(maxRepositories:100){repository{visibility} contributions(first:100){nodes{occurredAt commitCount} pageInfo{hasNextPage}}}
+ pullRequests:pullRequestContributionsByRepository(maxRepositories:100){repository{visibility} contributions(first:100){nodes{occurredAt} pageInfo{hasNextPage}}}
+ reviews:pullRequestReviewContributionsByRepository(maxRepositories:100){repository{visibility} contributions(first:100){nodes{occurredAt} pageInfo{hasNextPage}}}
+ issues:issueContributionsByRepository(maxRepositories:100){repository{visibility} contributions(first:100){nodes{occurredAt} pageInfo{hasNextPage}}}
+ }}}`
+
+type user struct {
+	Repositories struct {
+		Nodes    []repo
+		PageInfo struct {
+			HasNextPage bool
+			EndCursor   string
+		}
+	}
+	Activity activity
+}
+type client struct{ token, login string }
+
+func (c client) query(q string, v map[string]any) (*user, error) {
+	v["login"] = c.login
+	b, err := json.Marshal(map[string]any{"query": q, "variables": v})
 	if err != nil {
 		return nil, err
 	}
-
-	return &query, nil
+	req, err := http.NewRequest("POST", "https://api.github.com/graphql", bytes.NewReader(b))
+	if err != nil {
+		return nil, err
+	}
+	req.Header.Set("Authorization", "Bearer "+c.token)
+	req.Header.Set("Content-Type", "application/json")
+	resp, err := (&http.Client{Timeout: 60 * time.Second}).Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != 200 {
+		return nil, fmt.Errorf("GitHub returned %s", resp.Status)
+	}
+	var result struct {
+		Data   struct{ User *user }
+		Errors []struct{ Type string }
+	}
+	if err = json.NewDecoder(resp.Body).Decode(&result); err != nil {
+		return nil, err
+	}
+	if len(result.Errors) > 0 || result.Data.User == nil {
+		return nil, fmt.Errorf("GitHub returned incomplete data (%d errors)", len(result.Errors))
+	}
+	return result.Data.User, nil
 }
-
-func ProcessLanguageStats(stats *UserStats) []LanguageStat {
-	languageMap := make(map[string]*LanguageStat)
-	totalSize := 0
-
-	for _, repo := range stats.User.Repositories.Nodes {
-		for _, edge := range repo.Languages.Edges {
-			name := edge.Node.Name
-			if _, exists := languageMap[name]; !exists {
-				languageMap[name] = &LanguageStat{
-					Name:  name,
-					Color: edge.Node.Color,
-				}
+func (s *Stats) addRepo(r repo) error {
+	if r.Visibility != "PUBLIC" {
+		return nil
+	}
+	s.Repositories++
+	if r.IsFork {
+		s.Forks++
+		return nil
+	}
+	if r.Languages.PageInfo.HasNextPage {
+		return fmt.Errorf("language list truncated")
+	}
+	s.Stars += r.StargazerCount
+	s.ForksReceived += r.ForkCount
+	for _, e := range r.Languages.Edges {
+		s.Languages[e.Node.Name] += e.Size
+	}
+	return nil
+}
+func (a activity) truncated() bool {
+	for _, groups := range [][]group{a.Commits, a.PullRequests, a.Reviews, a.Issues} {
+		if len(groups) >= 100 {
+			return true
+		}
+		for _, g := range groups {
+			if g.Repository.Visibility == "PUBLIC" && g.Contributions.PageInfo.HasNextPage {
+				return true
 			}
-			languageMap[name].Size += edge.Size
-			totalSize += edge.Size
 		}
 	}
-
-	var languages []LanguageStat
-	for _, lang := range languageMap {
-		lang.Percentage = float64(lang.Size) / float64(totalSize) * 100
-		languages = append(languages, *lang)
+	return false
+}
+func (s *Stats) addActivity(a activity) error {
+	counts := []*int{&s.Commits, &s.PullRequests, &s.Reviews, &s.Issues}
+	for i, groups := range [][]group{a.Commits, a.PullRequests, a.Reviews, a.Issues} {
+		for _, g := range groups {
+			if g.Repository.Visibility != "PUBLIC" {
+				continue
+			}
+			for _, event := range g.Contributions.Nodes {
+				at, err := time.Parse(time.RFC3339, event.OccurredAt)
+				if err != nil {
+					return err
+				}
+				day := at.UTC().Format(time.DateOnly)
+				if day < s.From || day > s.Through {
+					continue
+				}
+				n := 1
+				if i == 0 {
+					n = event.CommitCount
+				}
+				*counts[i] += n
+				s.Daily[day] += n
+				s.Contributions += n
+			}
+		}
 	}
-
-	sort.Slice(languages, func(i, j int) bool {
-		return languages[i].Size > languages[j].Size
-	})
-
-	if len(languages) > 12 {
-		languages = languages[:12]
-	}
-
-	return languages
+	return nil
 }
 
-func GenerateSVG(stats *UserStats, languages []LanguageStat) string {
-	cc := stats.User.ContributionsCollection
-	repos := stats.User.Repositories
-
-	totalStars := 0
-	totalForks := 0
-	for _, repo := range repos.Nodes {
-		totalStars += repo.StargazerCount
-		totalForks += repo.ForkCount
+// Split busy windows rather than accepting a truncated contribution list.
+func (c client) collect(s *Stats, start, end time.Time) error {
+	u, err := c.query(daysQuery, map[string]any{"from": start.Format(time.RFC3339), "to": end.Add(-time.Second).Format(time.RFC3339)})
+	if err != nil {
+		return fmt.Errorf("activity from %s: %w", start.Format(time.DateOnly), err)
 	}
-
-	var sb strings.Builder
-
-	sb.WriteString(`<svg width="1000" height="320" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#58a6ff;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#1f6feb;stop-opacity:1" />
-    </linearGradient>
-  </defs>
-  
-  <rect width="1000" height="320" fill="#0d1117" rx="10"/>
-  
-  <text x="500" y="35" fill="url(#grad)" font-size="24" font-weight="bold" text-anchor="middle" font-family="Arial, sans-serif">
-    📊 GitHub Statistics
-  </text>
-  `)
-
-	sb.WriteString(fmt.Sprintf(`
-  <text x="50" y="80" fill="#c9d1d9" font-size="15" font-family="Arial, sans-serif">
-    🎯 Contributions: <tspan fill="#58a6ff" font-weight="bold">%d</tspan>
-  </text>
-  <text x="50" y="105" fill="#c9d1d9" font-size="15" font-family="Arial, sans-serif">
-    💻 Commits: <tspan fill="#58a6ff" font-weight="bold">%d</tspan>
-  </text>
-  <text x="50" y="130" fill="#c9d1d9" font-size="15" font-family="Arial, sans-serif">
-    🔀 PRs: <tspan fill="#58a6ff" font-weight="bold">%d</tspan>
-  </text>
-  <text x="530" y="80" fill="#c9d1d9" font-size="15" font-family="Arial, sans-serif">
-    📦 Repos: <tspan fill="#58a6ff" font-weight="bold">%d</tspan>
-  </text>
-  <text x="530" y="105" fill="#c9d1d9" font-size="15" font-family="Arial, sans-serif">
-    ⭐ Stars: <tspan fill="#58a6ff" font-weight="bold">%d</tspan>
-  </text>
-  <text x="530" y="130" fill="#c9d1d9" font-size="15" font-family="Arial, sans-serif">
-    🍴 Forks: <tspan fill="#58a6ff" font-weight="bold">%d</tspan>
-  </text>`,
-		cc.ContributionCalendar.TotalContributions,
-		cc.TotalCommitContributions,
-		cc.TotalPullRequestContributions,
-		repos.TotalCount,
-		totalStars,
-		totalForks,
-	))
-
-	sb.WriteString(`
-  
-  <line x1="50" y1="160" x2="950" y2="160" stroke="#30363d" stroke-width="1"/>
-  
-  <text x="50" y="185" fill="#8b949e" font-size="14" font-weight="bold" font-family="Arial, sans-serif">
-    TOP LANGUAGES
-  </text>`)
-
-	leftColumnX := 50
-	rightColumnX := 530
-	startY := 205
-	rowHeight := 18
-
-	for i, lang := range languages {
-		if i >= 12 {
+	if !u.Activity.truncated() {
+		return s.addActivity(u.Activity)
+	}
+	if end.Sub(start) <= time.Second {
+		return fmt.Errorf("activity exceeds GitHub query limits")
+	}
+	mid := start.Add((end.Sub(start) / 2).Truncate(time.Second))
+	if err = c.collect(s, start, mid); err != nil {
+		return err
+	}
+	return c.collect(s, mid, end)
+}
+func (s *Stats) streaks(today time.Time) {
+	run := 0
+	for i := 364; i >= 0; i-- {
+		if s.Daily[today.AddDate(0, 0, -i).Format(time.DateOnly)] > 0 {
+			run++
+			s.ActiveDays++
+			if run > s.LongestStreak {
+				s.LongestStreak = run
+			}
+		} else if i != 0 {
+			run = 0
+		}
+	}
+	s.CurrentStreak = run
+}
+func FetchStats(token, login string, now time.Time) (*Stats, error) {
+	c := client{token, login}
+	today := now.UTC().Truncate(24 * time.Hour)
+	start, end := today.AddDate(0, 0, -364), today.AddDate(0, 0, 1)
+	s := &Stats{Username: login, From: start.Format(time.DateOnly), Through: today.Format(time.DateOnly), Daily: map[string]int{}, Languages: map[string]int{}}
+	var cursor any
+	for {
+		u, err := c.query(repoQuery, map[string]any{"cursor": cursor})
+		if err != nil {
+			return nil, err
+		}
+		for _, r := range u.Repositories.Nodes {
+			if err = s.addRepo(r); err != nil {
+				return nil, err
+			}
+		}
+		page := u.Repositories.PageInfo
+		if !page.HasNextPage {
 			break
 		}
-
-		var xPos int
-		var yPos int
-		if i < 6 {
-			xPos = leftColumnX
-			yPos = startY + (i * rowHeight)
-		} else {
-			xPos = rightColumnX
-			yPos = startY + ((i - 6) * rowHeight)
+		if page.EndCursor == "" || cursor == page.EndCursor {
+			return nil, fmt.Errorf("invalid repository cursor")
 		}
-
-		color := lang.Color
-		if color == "" {
-			color = "#858585"
-		}
-
-		barWidth := lang.Percentage * 1.8
-		if barWidth < 5 {
-			barWidth = 5
-		}
-
-		sb.WriteString(fmt.Sprintf(`
-  <text x="%d" y="%d" fill="#c9d1d9" font-size="12" font-family="monospace">%s</text>
-  <rect x="%d" y="%d" width="%.1f" height="12" fill="%s" rx="2"/>
-  <text x="%d" y="%d" fill="#8b949e" font-size="11" font-family="monospace">%.1f%%</text>`,
-			xPos, yPos, truncateName(lang.Name, 12),
-			xPos+115, yPos-10, barWidth, color,
-			xPos+305, yPos, lang.Percentage,
-		))
+		cursor = page.EndCursor
 	}
-
-	sb.WriteString("\n</svg>")
-
-	return sb.String()
-}
-
-func truncateName(name string, maxLen int) string {
-	if len(name) <= maxLen {
-		return name
+	for start.Before(end) {
+		next := start.AddDate(0, 0, 28)
+		if next.After(end) {
+			next = end
+		}
+		if err := c.collect(s, start, next); err != nil {
+			return nil, err
+		}
+		start = next
 	}
-	return name[:maxLen-1] + "…"
+	s.streaks(today)
+	return s, nil
 }
