@@ -28,7 +28,7 @@ func TestPublicOnly(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	if s.Repositories != 2 || s.Forks != 1 || s.Stars != 3 {
+	if s.Stars != 3 {
 		t.Fatal(s)
 	}
 }
@@ -51,6 +51,9 @@ func TestStreak(t *testing.T) {
 func TestCard(t *testing.T) {
 	s := Stats{From: "2026-01-01", Through: "2026-12-31", Languages: map[string]int{"A&B": 1, "<test>": 1}}
 	card := GenerateSVG(&s)
+	if strings.Contains(GenerateStaticSVG(&s), "animation:") {
+		t.Fatal("static card has motion")
+	}
 	if err := xml.Unmarshal([]byte(card), new(any)); err != nil {
 		t.Fatal(err)
 	}
@@ -67,5 +70,20 @@ func TestTruncation(t *testing.T) {
 	g.Contributions.PageInfo.HasNextPage = true
 	if !(activity{Reviews: []group{g}}).truncated() {
 		t.Fatal("missing page")
+	}
+}
+
+func TestPublicCardPresentation(t *testing.T) {
+	s := Stats{}
+	data, err := json.Marshal(s)
+	card := GenerateSVG(&s)
+	if strings.Contains(GenerateStaticSVG(&s), "animation:") {
+		t.Fatal("static card has motion")
+	}
+	if err != nil || strings.Contains(string(data), "\"Repositories\"") || strings.Contains(string(data), "\"Forks\"") || strings.Contains(card, "Public repos") {
+		t.Fatal("repository count leaked")
+	}
+	if strings.Count(card, "@keyframes clear") != 7 || !strings.Contains(card, "prefers-reduced-motion:no-preference") || !strings.Contains(card, "@keyframes travel") {
+		t.Fatal("missing snake or motion preference")
 	}
 }

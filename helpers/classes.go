@@ -3,7 +3,7 @@ package helpers
 type Stats struct {
 	Username                                                string
 	From, Through                                           string
-	Repositories, Forks, Stars, ForksReceived               int
+	Stars, ForksReceived                                    int
 	Commits, PullRequests, Reviews, Issues                  int
 	Contributions, ActiveDays, CurrentStreak, LongestStreak int
 	Languages                                               map[string]int

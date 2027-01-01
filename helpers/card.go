@@ -9,6 +9,10 @@ import (
 )
 
 func GenerateSVG(s *Stats) string {
+	return renderCard(s, true)
+}
+
+func renderCard(s *Stats, animated bool) string {
 	var b strings.Builder
 	fmt.Fprint(&b, `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="364" viewBox="0 0 1000 364" role="img" aria-labelledby="title">
 <title id="title">Public GitHub activity over 365 UTC days</title>
@@ -19,8 +23,8 @@ func GenerateSVG(s *Stats) string {
 	for i, m := range []struct {
 		label string
 		value int
-	}{{"Contributions", s.Contributions}, {"Active days", s.ActiveDays}, {"Current streak", s.CurrentStreak}, {"Longest streak", s.LongestStreak}, {"Public repos", s.Repositories}} {
-		x := 36 + 190*i
+	}{{"Contributions", s.Contributions}, {"Active days", s.ActiveDays}, {"Current streak", s.CurrentStreak}, {"Longest streak", s.LongestStreak}} {
+		x := 36 + 250*i
 		fmt.Fprintf(&b, `<text x="%d" y="97" font-size="36" font-weight="bold">%d</text><text x="%d" y="124" font-size="17" fill="#c6c0d0">%s</text>`, x, m.value, x, m.label)
 	}
 	start, _ := time.Parse(time.DateOnly, s.From)
@@ -34,7 +38,10 @@ func GenerateSVG(s *Stats) string {
 			}
 		}
 		pos := int(start.Weekday()) + i
-		fmt.Fprintf(&b, `<rect x="%d" y="%d" width="14" height="12" rx="2" fill="%s"><title>%s · %d</title></rect>`, 36+(pos/7)*17, 148+(pos%7)*15, []string{"#292835", "#265454", "#268479", "#43bca5", "#85f1dc"}[level], date.Format(time.DateOnly), n)
+		fmt.Fprintf(&b, `<rect x="%d" y="%d" width="14" height="12" rx="2" fill="%s"><title>%s · %d</title></rect>`, 43+(pos/7)*17, 148+(pos%7)*15, []string{"#292835", "#265454", "#268479", "#43bca5", "#85f1dc"}[level], date.Format(time.DateOnly), n)
+	}
+	if animated {
+		drawSnake(&b)
 	}
 	fmt.Fprintf(&b, `<text x="36" y="285" font-size="17">%d commits · %d pull requests · %d reviews · %d issues</text>`, s.Commits, s.PullRequests, s.Reviews, s.Issues)
 	var keys []string
@@ -63,3 +70,5 @@ func GenerateSVG(s *Stats) string {
 	b.WriteString("</g></svg>\n")
 	return b.String()
 }
+
+func GenerateStaticSVG(s *Stats) string { return renderCard(s, false) }

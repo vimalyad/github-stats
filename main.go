@@ -24,6 +24,9 @@ func main() {
 	if err = os.WriteFile("stats.json", append(b, '\n'), 0644); err != nil {
 		log.Fatal(err)
 	}
+	if err = os.WriteFile("stats-static.svg", []byte(helpers.GenerateStaticSVG(s)), 0644); err != nil {
+		log.Fatal(err)
+	}
 	if err = os.WriteFile("stats.svg", []byte(helpers.GenerateSVG(s)), 0644); err != nil {
 		log.Fatal(err)
 	}

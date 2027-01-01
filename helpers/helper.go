@@ -69,9 +69,7 @@ func (s *Stats) addRepo(r repo) error {
 	if r.Visibility != "PUBLIC" {
 		return nil
 	}
-	s.Repositories++
 	if r.IsFork {
-		s.Forks++
 		return nil
 	}
 	if r.Languages.PageInfo.HasNextPage {
